@@ -2,6 +2,36 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const colors = ['#4fe6ef', '#ffc93c', '#55d13f', '#b58cff'];
 
+  const inviteCode = 'lewendayxspricc';
+  const countElements = {
+    members: document.querySelectorAll('[data-discord-members]'),
+    presence: document.querySelectorAll('[data-discord-presence]')
+  };
+  const status = document.querySelector('[data-discord-status]');
+
+  async function refreshDiscordCounts() {
+    try {
+      const response = await fetch(`https://discord.com/api/v10/invites/${inviteCode}?with_counts=true`, {
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error(`Discord API returned ${response.status}`);
+      const invite = await response.json();
+      if (typeof invite.approximate_member_count !== 'number' ||
+          typeof invite.approximate_presence_count !== 'number') {
+        throw new Error('Discord count fields missing');
+      }
+      countElements.members.forEach(el => el.textContent = invite.approximate_member_count.toLocaleString());
+      countElements.presence.forEach(el => el.textContent = invite.approximate_presence_count.toLocaleString());
+      if (status) status.textContent = 'Live Discord counts';
+    } catch (error) {
+      if (status) status.textContent = 'Discord counts unavailable';
+      console.warn('Could not refresh Discord counts:', error);
+    }
+  }
+
+  refreshDiscordCounts();
+  setInterval(refreshDiscordCounts, 5 * 60 * 1000);
+
   // Floating pixel blocks in the background
   const c = document.getElementById('sky'), x = c.getContext('2d');
   let blocks = [];
