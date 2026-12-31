@@ -49,6 +49,7 @@ section{padding-block:72px 8px}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
 .steps li::before{counter-increment:s;content:counter(s);font:700 2rem var(--pix);color:var(--gold)}
 .copy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.notice{margin:22px 0 0;padding:16px 18px;border-left:5px solid var(--gold);background:var(--panel);color:var(--mute)}
 code{background:var(--panel);border:2px dashed var(--line);padding:11px 16px;overflow-wrap:anywhere;user-select:all}
 .cta{text-align:center;padding-block:90px 40px}.cta .row{justify-content:center}
 .gift{font-size:5rem;background:none;border:0;cursor:pointer;animation:hop 1.8s infinite}

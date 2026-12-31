@@ -64,15 +64,17 @@
 
   // Banner tilt
   const f = document.querySelector('.frame');
-  f.addEventListener('pointermove', e => {
-    if (still) return;
-    const r = f.getBoundingClientRect();
-    f.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 14}deg)`;
-  });
-  f.addEventListener('pointerleave', () => f.style.transform = '');
+  if (f) {
+    f.addEventListener('pointermove', e => {
+      if (still) return;
+      const r = f.getBoundingClientRect();
+      f.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 14}deg)`;
+    });
+    f.addEventListener('pointerleave', () => f.style.transform = '');
+  }
 
   // Confetti from the gift
-  document.getElementById('gift').addEventListener('click', e => {
+  document.getElementById('gift')?.addEventListener('click', e => {
     if (still) return;
     const r = e.currentTarget.getBoundingClientRect();
     for (let i = 0; i < 60; i++) {
